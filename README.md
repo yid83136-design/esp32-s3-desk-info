@@ -1,5 +1,7 @@
 # ESP32-S3 二号板：彩屏桌面信息台
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 MicroPython 桌面屏：128×160 ST7735 彩屏显示时间、徐州天气、出门提示与 25 分钟专注计时。可选接 SHT3x 显示室内温湿度。项目还保留了 MAX98357A 喇叭与 I²S 麦克风的独立测试代码；它们不是桌面信息主程序的必需器件。
 
 ## 接线
