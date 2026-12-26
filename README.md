@@ -33,3 +33,20 @@ MicroPython 桌面屏：128×160 ST7735 彩屏显示时间、徐州天气、出�
 - `desk_bg.bin` 是已经生成好的彩屏背景资源。`ST7735.py` 的文件头保留原驱动作者归属信息。
 
 此前的实物验证包括彩屏 RGB 测试、页面自动切换、扬声器发声以及麦克风有非零采样；不据此推断当前所有外设同时接在二号板上。SHT3x 后来被移到一号板，二号板上是否安装需按实物确认。
+
+---
+
+## 🏗️ 硬件模块连接拓扑 | Hardware Topology
+
+```mermaid
+flowchart LR
+    NTP["☁️ NTP 时间 + Open-Meteo 天气/空气质量"] --> S3["📟 ESP32-S3 (MicroPython)"]
+    SHT["🌡️ SHT3x 室内温湿度 (可选 I2C)"] --> S3
+    BTN["🔘 BOOT 按键 (短按翻页 / 长按番茄钟)"] --> S3
+    S3 -->|"SPI (DC=10, RST=8, CS=9)"| TFT["🎨 ST7735 128x160 彩屏"]
+    S3 -.->|"独立音频实验 (I2S)"| AUD["🔊 MAX98357A 功放 / I2S 麦克风"]
+```
+
+## 🌐 English Summary
+
+**`esp32-s3-desk-info`** is a MicroPython smart desk information display built on **ESP32-S3** and a **128×160 ST7735 TFT color screen**. It displays NTP time, Open-Meteo weather & air-quality forecasts, commute hints, optional SHT3x indoor temperature/humidity, and a 25-minute Pomodoro focus timer controlled via the `BOOT` button, alongside standalone I²S speaker (`MAX98357A`) and microphone hardware test scripts.
